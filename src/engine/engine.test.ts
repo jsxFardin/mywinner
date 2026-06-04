@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { GROUP_IDS, type Prediction, SCHEMA_VERSION } from './types';
 import { teamsInGroup } from '@/data/teams';
-import { BRACKET } from '@/data/bracketMap';
+import { BRACKET, MATCH_BY_ID } from '@/data/bracketMap';
 import { qualifiedThirdPlace, thirdPlacedTeams, isGroupStageComplete } from './standings';
 import { resolveMatch, pickWinner, validateKnockout, champion } from './bracket';
 
@@ -58,18 +58,23 @@ describe('bracket resolution + cascade', () => {
 
   it('downstream picks clear when an upstream pick changes', () => {
     let p = basePrediction();
-    const r32 = resolveMatch('R32-1', p);
-    p = pickWinner('R32-1', r32.homeId!, p);
-    const r32b = resolveMatch('R32-2', p);
-    p = pickWinner('R32-2', r32b.homeId!, p);
+    // Derive R16-1's two feeder R32 matches from the bracket (topology-agnostic).
+    const r16Slot = MATCH_BY_ID['R16-1'];
+    const homeFeeder = (r16Slot.homeSource as { matchId: string }).matchId;
+    const awayFeeder = (r16Slot.awaySource as { matchId: string }).matchId;
+
+    const feedA = resolveMatch(homeFeeder, p);
+    p = pickWinner(homeFeeder, feedA.homeId!, p);
+    const feedB = resolveMatch(awayFeeder, p);
+    p = pickWinner(awayFeeder, feedB.homeId!, p);
     // R16-1 now has both participants -> pick one
     const r16 = resolveMatch('R16-1', p);
     expect(r16.ready).toBe(true);
     p = pickWinner('R16-1', r16.homeId!, p);
     expect(p.knockout['R16-1']).toBeTruthy();
 
-    // Change R32-1 winner -> R16-1 participant changes -> its pick must clear
-    p = pickWinner('R32-1', r32.awayId!, p);
+    // Change the home feeder winner -> R16-1 participant changes -> its pick must clear
+    p = pickWinner(homeFeeder, feedA.awayId!, p);
     expect(p.knockout['R16-1']).toBeUndefined();
   });
 
