@@ -76,7 +76,7 @@ export function ChampionStage({ onBack }: { onBack: () => void }) {
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4 }}
-        className="w-full max-w-md rounded-3xl border border-pitch-700/40 bg-gradient-to-b from-ink-800 to-ink-900 p-8 shadow-glow"
+        className="w-full max-w-sm rounded-3xl border border-pitch-700/40 bg-gradient-to-b from-ink-800 to-ink-900 p-6 shadow-glow sm:max-w-md sm:p-8"
       >
         <p className="mb-4 text-center text-[10px] font-bold uppercase tracking-[0.3em] text-slate-500">
           MyCupWinner · World Cup 26

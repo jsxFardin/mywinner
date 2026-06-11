@@ -59,7 +59,7 @@ export default function Home() {
   }
 
   return (
-    <main className="mx-auto max-w-6xl px-4 pb-24 pt-6">
+    <main className="mx-auto max-w-6xl px-3 pb-24 pt-6 sm:px-4">
       <div className="mb-6 flex flex-col items-center gap-4">
         <div className="flex w-full items-center justify-between">
           <div className="flex items-center gap-2">

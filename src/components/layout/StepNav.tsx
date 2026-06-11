@@ -31,7 +31,7 @@ export function StepNav({
               disabled={!ok}
               onClick={() => ok && onGo(s.key)}
               className={[
-                'relative flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold transition',
+                'relative flex items-center gap-1.5 rounded-full px-2.5 py-2 text-xs font-semibold transition sm:gap-2 sm:px-3',
                 active
                   ? 'text-white'
                   : ok

@@ -4,7 +4,15 @@ import { usePredictionStore } from '@/store/predictionStore';
 import { resolveMatch } from '@/engine/bracket';
 import { TeamChip } from './TeamChip';
 
-export function MatchCard({ matchId, compact }: { matchId: string; compact?: boolean }) {
+export function MatchCard({
+  matchId,
+  compact,
+  fullWidth,
+}: {
+  matchId: string;
+  compact?: boolean;
+  fullWidth?: boolean;
+}) {
   const prediction = usePredictionStore((s) => s.prediction);
   const pickWinner = usePredictionStore((s) => s.pickWinner);
   const m = resolveMatch(matchId, prediction);
@@ -17,7 +25,8 @@ export function MatchCard({ matchId, compact }: { matchId: string; compact?: boo
   return (
     <div
       className={[
-        'flex w-44 flex-col gap-1 rounded-xl border bg-slate-900/70 p-1.5 sm:w-48',
+        'flex flex-col gap-1 rounded-xl border bg-slate-900/70 p-1.5',
+        fullWidth ? 'w-full' : 'w-36 sm:w-44 md:w-48',
         m.winnerId ? 'border-pitch-700/50' : 'border-slate-800',
       ].join(' ')}
     >

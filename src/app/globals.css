@@ -19,7 +19,11 @@ body {
   background-attachment: fixed;
 }
 
-/* Thin scrollbars for the bracket */
+/* Thin scrollbars + momentum touch scroll for the bracket */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
 .overflow-x-auto::-webkit-scrollbar {
   height: 8px;
 }

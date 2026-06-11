@@ -10,8 +10,8 @@ import { ROUND_LABEL } from '@/engine/types';
 export const Bracket = forwardRef<HTMLDivElement>(function Bracket(_props, ref) {
   return (
     <div className="overflow-x-auto pb-4">
-      <div ref={ref} className="min-w-max bg-ink-900 p-4">
-        <div className="flex items-stretch gap-5">
+      <div ref={ref} className="min-w-max bg-ink-900 p-2 sm:p-4">
+        <div className="flex items-stretch gap-2 sm:gap-5">
           <Round round="R32" />
           <Round round="R16" />
           <Round round="QF" />

@@ -25,7 +25,7 @@ export function TeamChip({
       disabled={disabled}
       onClick={onClick}
       className={[
-        'flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left transition',
+        'flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left transition',
         compact ? 'text-xs' : 'text-sm',
         state === 'winner'
           ? 'bg-pitch-600/30 font-semibold text-white ring-1 ring-pitch-500/60'
